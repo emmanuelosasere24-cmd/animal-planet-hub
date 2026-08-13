@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Animal Planet Hub</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#172019}
+    .app{max-width:720px;margin:auto;padding:20px}
+    .hero{background:#176b3a;color:white;border-radius:22px;padding:24px 20px;margin-bottom:18px}
+    h1{margin:0 0 8px;font-size:28px}.hero p{margin:0;opacity:.9}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .card{background:white;border:0;border-radius:18px;padding:20px;text-align:left;box-shadow:0 4px 14px #0000000d}
+    .emoji{font-size:34px}.card h3{margin:10px 0 5px}.card p{margin:0;color:#647067;font-size:14px}
+    .reward{margin-top:16px;background:#fff3cd;border-radius:18px;padding:18px}
+    button{width:100%;border:0;border-radius:14px;padding:14px;background:#176b3a;color:white;font-weight:700;font-size:16px;margin-top:12px}
+    .note{font-size:12px;color:#66706a;text-align:center;margin-top:18px}
+  </style>
+</head>
+<body>
+<div class="app">
+  <section class="hero">
+    <h1>🐾 Animal Planet Hub</h1>
+    <p>Simple animal-care information for pet and livestock owners.</p>
+  </section>
+
+  <div class="grid">
+    <button class="card" onclick="showInfo('Dogs')"><div class="emoji">🐕</div><h3>Dogs</h3><p>Care & basic health tips</p></button>
+    <button class="card" onclick="showInfo('Poultry')"><div class="emoji">🐔</div><h3>Poultry</h3><p>Chicken & layer care</p></button>
+    <button class="card" onclick="showInfo('Goats')"><div class="emoji">🐐</div><h3>Goats</h3><p>Goat care & management</p></button>
+    <button class="card" onclick="showInfo('Cats')"><div class="emoji">🐈</div><h3>Cats</h3><p>Basic cat care</p></button>
+  </div>
+
+  <section class="reward">
+    <strong>🎁 Rewards</strong>
+    <p>Ad rewards can be connected here later when your app is ready for AdsGram.</p>
+    <button onclick="showInfo('Rewards')">Open Rewards</button>
+  </section>
+
+  <p class="note">Animal Planet Hub • More features coming soon</p>
+</div>
+
+<script>
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  function showInfo(section){
+    const messages = {
+      Dogs:'Dogs need clean water, proper nutrition, vaccination and regular parasite control.',
+      Poultry:'Poultry need clean water, balanced feed, ventilation, hygiene and appropriate vaccination.',
+      Goats:'Goats need clean water, good forage, minerals, shelter and routine parasite control.',
+      Cats:'Cats need clean water, appropriate food, vaccination and regular parasite prevention.',
+      Rewards:'The reward/ad system will be connected after the app is hosted and approved for advertising.'
+    };
+    if (tg?.showAlert) tg.showAlert(messages[section]);
+    else alert(messages[section]);
+  }
+</script>
+</body>
+</html>
